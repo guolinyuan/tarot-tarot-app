@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7b5fd2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="塔罗塔罗✨" />
+    <title>塔罗塔罗✨</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>塔罗塔罗✨</h1>
+      <p>你的专属保姆级塔罗入门小软件～</p>
+    </header>
+    <button id="spiritPetBtn" class="pet-entry-btn" type="button">你的牌宠🩷</button>
+    <div id="petPlayground" class="pet-playground" aria-hidden="false"></div>
+    <div id="petActionMenu" class="pet-action-menu hidden">
+      <button type="button" data-pet-action="walk">散步</button>
+      <button type="button" data-pet-action="bath">洗澡</button>
+      <button type="button" data-pet-action="eat">吃饭</button>
+      <button type="button" data-pet-action="sleep">睡觉</button>
+      <button type="button" data-pet-action="idle">待机</button>
+      <button type="button" data-pet-action="home">回家</button>
+    </div>
+
+    <button id="backMenuBtn" class="secondary-btn back-menu-btn hidden">⬅️菜单</button>
+
+    <main class="layout">
+      <section id="homePanel" class="panel home-panel">
+        <article class="home-intro-card">
+          <h3>塔罗是什么？</h3>
+          <p>
+            塔罗不是“决定命运”，而是帮助你看见当下状态、关系模式和可调整方向的工具。抽到的每一张牌，都在提醒你：现在最值得关注的重点是什么。
+          </p>
+        </article>
+        <div class="home-actions">
+          <button id="toggleGuideBtn" class="primary-btn home-btn">新手教程❤️</button>
+          <button id="toggleLearnBtn" class="primary-btn home-btn">卡面介绍✨</button>
+          <button id="openSpreadBtn" class="primary-btn home-btn">牌阵解牌😁</button>
+        </div>
+        <section class="daily-card-panel" aria-label="每日运势单卡">
+          <div class="daily-card-header">
+            <h3>每日运势✨</h3>
+            <p>轻轻抽一张，看看今天宇宙想对你眨眼说什么呀～～</p>
+          </div>
+          <button id="dailyDrawBtn" class="secondary-btn daily-draw-btn" type="button">✨ 抽取今日运势</button>
+          <div id="dailyCardResult" class="daily-card-result hidden"></div>
+        </section>
+      </section>
+
+      <section id="learnPanel" class="panel hidden">
+        <div class="panel-title">
+          <h2>卡面介绍✨</h2>
+        </div>
+        <div id="learnArea" class="hidden">
+          <div class="tabs" id="categoryTabs">
+            <button class="tab" data-category="major">大阿尔卡那</button>
+            <button class="tab" data-category="minor">小阿尔卡那</button>
+            <button class="tab" data-category="court">宫廷牌</button>
+          </div>
+          <div id="minorSuitTabs" class="tabs hidden">
+            <button class="tab active" data-suit="权杖">权杖</button>
+            <button class="tab" data-suit="宝剑">宝剑</button>
+            <button class="tab" data-suit="圣杯">圣杯</button>
+            <button class="tab" data-suit="星币">星币</button>
+          </div>
+
+          <div id="cardListHint" class="picker-card-meta">请先点击上方分类，再查看具体牌面。</div>
+          <div id="cardList" class="card-grid"></div>
+        </div>
+      </section>
+
+      <section id="answerPanel" class="panel hidden">
+        <div class="panel-title">
+          <h2>牌阵解牌😁</h2>
+        </div>
+        <div id="spreadArea" class="spread-area hidden">
+          <label for="questionInput">输入你的问题（可选但建议填写）</label>
+          <textarea id="questionInput" rows="3" placeholder="例如：我最近适合换工作吗？我和对方关系后续会怎样？"></textarea>
+          <h3>当前牌阵牌位</h3>
+          <button id="toggleSpreadListBtn" class="secondary-btn selector-toggle-btn">
+            当前牌阵：<span id="selectedSpreadText"></span>
+          </button>
+          <div id="spreadOptionList" class="option-list hidden"></div>
+          <div class="answer-actions">
+            <button id="manualAnalyzeBtn" class="secondary-btn">实体抽卡命运💳</button>
+            <button id="drawBtn" class="secondary-btn">随机抽卡命运🔮</button>
+          </div>
+          <div id="manualCardSelectionArea" class="hidden">
+            <p>选择牌阵后，直接点击下方牌位卡面选择牌，再选正位/逆位。</p>
+            <div id="spreadBoard" class="spread-board"></div>
+            <button id="manualRunBtn" class="secondary-btn">开始解读当前实体抽卡</button>
+          </div>
+          <div id="spiritManualArea" class="hidden">
+            <div class="label-row">
+              <label>牌灵（仅线下抽卡解读可选）</label>
+              <button id="jumpSpiritGuideBtn" class="helper-link-btn" type="button">如何选择牌灵？</button>
+            </div>
+            <button id="toggleSpiritListBtn" class="secondary-btn selector-toggle-btn">
+              当前牌灵：<span id="selectedSpiritText"></span>
+            </button>
+            <div id="spiritOptionList" class="option-list hidden">
+              <input id="spiritSearchInput" type="text" placeholder="搜索牌灵，例如：愚者 / 魔术师 / 世界" />
+              <div id="spiritOptionItems" class="option-items"></div>
+            </div>
+          </div>
+
+          <div id="spreadResult" class="spread-result"></div>
+          <div id="analysisResult" class="analysis"></div>
+        </div>
+      </section>
+
+      <section id="guidePanel" class="panel hidden">
+        <div class="panel-title">
+          <h2>新手教程❤️</h2>
+        </div>
+        <div id="guideArea" class="hidden guide-area">
+          <input id="guideSearchInput" type="text" placeholder="搜索教程问题，例如：如何洗牌 / 牌灵怎么选 / 逆位是不是不好" />
+          <div id="guideQuestionList" class="guide-question-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="cardDialog">
+      <article class="dialog-content">
+        <h3 id="dialogTitle"></h3>
+        <div id="dialogImageWrap" class="dialog-image-wrap"></div>
+        <p><strong>分类：</strong><span id="dialogCategory"></span></p>
+        <p><strong>元素主体：</strong><span id="dialogElement"></span></p>
+        <p><strong>关键词：</strong><span id="dialogKeywords"></span></p>
+        <p><strong>牌面元素含义：</strong><span id="dialogSymbolism"></span></p>
+        <p><strong>人物象征：</strong><span id="dialogFigure"></span></p>
+        <p><strong>姿势与动作象征：</strong><span id="dialogPosture"></span></p>
+        <p><strong>服饰 / 裸露象征：</strong><span id="dialogNude"></span></p>
+        <p><strong>正位详解：</strong><span id="dialogUpright"></span></p>
+        <p><strong>逆位详解：</strong><span id="dialogReversed"></span></p>
+        <button id="closeDialogBtn" class="secondary-btn">关闭</button>
+      </article>
+    </dialog>
+
+    <dialog id="pickerDialog">
+      <article class="dialog-content">
+        <h3>选择塔罗牌</h3>
+        <p id="pickerPositionLabel" class="picker-label"></p>
+        <div id="pickerCategoryTabs" class="tabs">
+          <button class="tab active" data-picker-category="major">大阿尔卡那</button>
+          <button class="tab" data-picker-category="minor">小阿尔卡那</button>
+          <button class="tab" data-picker-category="court">宫廷牌</button>
+        </div>
+        <div id="pickerSuitTabs" class="tabs hidden">
+          <button class="tab active" data-picker-suit="圣杯">圣杯</button>
+          <button class="tab" data-picker-suit="宝剑">宝剑</button>
+          <button class="tab" data-picker-suit="星币">星币</button>
+          <button class="tab" data-picker-suit="权杖">权杖</button>
+        </div>
+        <label for="pickerSearchInput">搜索牌名</label>
+        <input id="pickerSearchInput" type="text" placeholder="输入牌名快速筛选，例如：圣杯二 / 愚者 / 权杖骑士" />
+        <div id="pickerCardList" class="picker-card-list"></div>
+        <button id="closePickerBtn" class="secondary-btn">取消</button>
+      </article>
+    </dialog>
+
+    <dialog id="petPickerDialog">
+      <article class="dialog-content">
+        <h3>你的牌宠🩷</h3>
+        <p class="picker-label">请选择 1 只牌宠陪你解牌（可拖拽互动）</p>
+        <div id="petOptionList" class="pet-option-list"></div>
+        <div class="pet-picker-actions">
+          <button id="savePetSelectionBtn" class="secondary-btn" type="button">确认选择</button>
+          <button id="closePetPickerBtn" class="secondary-btn" type="button">取消</button>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

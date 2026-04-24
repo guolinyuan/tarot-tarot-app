@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.tools/
+.android-build-tools/
+.android-sdk/
+android/
+www/
+package-lock.json
+package.json
+capacitor.config.json
